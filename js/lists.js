@@ -32,5 +32,6 @@
   q.addEventListener('input', render);
   flip.addEventListener('click', function () { newestFirst = !newestFirst; flip.textContent = newestFirst ? 'Show oldest first' : 'Show newest first'; render(); });
   flip.textContent = newestFirst ? 'Show oldest first' : 'Show newest first';
+  var m = /[?&]q=([^&]*)/.exec(location.search); if (m) q.value = decodeURIComponent(m[1].replace(/\+/g, ' '));
   render();
 })();
