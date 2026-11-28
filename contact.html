@@ -12,11 +12,26 @@
   <nav><a href="index.html">Home</a><a href="about.html">About</a><a href="essays.html">Essays</a><a href="audio.html">Audio Talks</a><a href="videos.html">Videos</a><a href="books.html">Books</a><a href="glossary.html">Glossary</a><a href="contact.html" class="on">Contact</a></nav>
 </header>
 <main>
-<article class="page">
-<h1>Contact</h1>
-<p>If you have any questions or comments, please get in touch and we will respond as soon as possible. Thank you for your interest and may you have a blessed day.</p>
-<p>No solicitations please.</p>
-<!-- EDIT ME: add a contact email address or a form link (Formspree, Google Forms, etc.) here -->
+<article class="page contact-page"><h1>Contact Us</h1><div class="sep"></div>
+<p>If you have any questions or comments please fill out the form below and I will respond as soon as possible.<br>Thank you for your interest and may you have a blessed day.</p>
+<p><em>No solicitations please.</em></p>
+<div id="sent" class="notice" hidden>Thank you, your message has been sent.</div>
+<!-- The form is sent by FormSubmit (formsubmit.co) to the address below. To change where messages go, edit the address in action="...". -->
+<form class="contact-form" action="https://formsubmit.co/YOUR-EMAIL@example.com" method="POST">
+  <input type="hidden" name="_subject" value="New message from thewitnesswithin website">
+  <input type="hidden" name="_next" value="https://thewithnesswithin.github.io/thewitnesswithin-static/contact.html?sent=1">
+  <input type="hidden" name="_template" value="table">
+  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+  <label>Your Name (required)<input type="text" name="name" required placeholder="first name"></label>
+  <label>Your Email (required)<input type="email" name="email" required placeholder="you@here.com"></label>
+  <label>Message (required)<textarea name="message" rows="8" required placeholder="your message"></textarea></label>
+  <button type="submit" class="btn">Send</button>
+</form>
+<script>
+if (/[?&]sent=1/.test(location.search)) document.getElementById('sent').hidden = false;
+var f = document.querySelector('.contact-form');
+if (/YOUR-EMAIL/.test(f.action)) { f.querySelector('button').disabled = true; f.insertAdjacentHTML('afterbegin', '<p class="notice">The contact form is not set up yet.</p>'); }
+</script>
 </article>
 </main>
 <div class="strip full"></div>
